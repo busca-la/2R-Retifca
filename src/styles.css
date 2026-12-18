@@ -358,3 +358,14 @@ body.menu-is-open .mobile-contact-bar,body:has(.photo-dialog[open]) .mobile-cont
  .footer-main-compact{flex-wrap:wrap}
  .footer-main-compact .back-top{margin-left:auto}
 }
+
+/* Legal notices and accessible form acknowledgement */
+.footer-legal{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;letter-spacing:normal}
+.footer-legal a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.footer-legal a:hover,.privacy-notice a:hover{color:var(--yellow)}
+.privacy-notice{margin-top:20px;padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);font-size:14px;line-height:1.6;color:var(--muted)}
+.privacy-notice p{margin:0 0 10px}
+.privacy-notice a{color:var(--yellow);text-decoration:underline;text-underline-offset:3px}
+.inquiry-form .privacy-check{display:flex;align-items:center;gap:12px;min-height:44px;margin:8px 0 0;font-size:14px;line-height:1.5;cursor:pointer;color:var(--text)}
+.inquiry-form .privacy-check input{flex:0 0 22px;width:22px;height:22px;min-height:0;max-width:22px;padding:0;margin:0;accent-color:var(--yellow);cursor:pointer}
+.inquiry-form .privacy-check span{font-size:inherit;color:inherit;font-weight:400}

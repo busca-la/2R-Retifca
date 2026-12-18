@@ -115,6 +115,7 @@ function Services() {
 function LocationAndContact() {
   const [form, setForm] = useState({ name: '', motor: '', detail: '' });
   const [errors, setErrors] = useState({});
+  const [privacyRead, setPrivacyRead] = useState(false);
   const setField = (field, value) => {
     setForm(current => ({ ...current, [field]: value }));
     setErrors(current => ({ ...current, [field]: '' }));
@@ -124,9 +125,10 @@ function LocationAndContact() {
     const nextErrors = {};
     if (!form.name.trim()) nextErrors.name = 'Escribí tu nombre.';
     if (!form.detail.trim()) nextErrors.detail = 'Contanos brevemente qué necesitás.';
+    if (!privacyRead) nextErrors.privacy = 'Confirmá que leíste el aviso antes de continuar.';
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) {
-      document.getElementById(nextErrors.name ? 'full-name' : 'consultation')?.focus();
+      document.getElementById(nextErrors.name ? 'full-name' : nextErrors.detail ? 'consultation' : 'privacy-read')?.focus();
       return;
     }
     window.location.assign(whatsappUrl(inquiryMessage(form)));
@@ -177,6 +179,15 @@ function LocationAndContact() {
             <label htmlFor="consultation">¿Qué necesitás? <span>(obligatorio)</span></label>
             <textarea id="consultation" name="detail" required maxLength={1200} rows={4} placeholder="Describí brevemente tu consulta…" value={form.detail} onChange={e => setField('detail', e.target.value)} aria-invalid={Boolean(errors.detail)} aria-describedby={errors.detail ? 'detail-error' : undefined} />
             {errors.detail && <p className="field-error" id="detail-error" role="alert">{errors.detail}</p>}
+            <div className="privacy-notice">
+              <p>Los datos de esta consulta se preparan en tu navegador y se incluyen en el enlace a WhatsApp. Revisá el mensaje antes de enviarlo. No incluyas documentos personales, datos bancarios ni información sensible.</p>
+              <p><a href="/privacidad/" target="_blank" rel="noopener noreferrer">Leé nuestra Política de privacidad (abre otra pestaña)</a>.</p>
+              <label className="privacy-check" htmlFor="privacy-read">
+                <input id="privacy-read" type="checkbox" required checked={privacyRead} onChange={e => { setPrivacyRead(e.target.checked); setErrors(current => ({ ...current, privacy: '' })); }} aria-invalid={Boolean(errors.privacy)} aria-describedby={errors.privacy ? 'privacy-error' : undefined} />
+                <span>Entiendo que continuar abrirá WhatsApp con los datos de mi consulta.</span>
+              </label>
+              {errors.privacy && <p className="field-error" id="privacy-error" role="alert">{errors.privacy}</p>}
+            </div>
             <button className="submit-button" type="submit">CONTINUAR EN WHATSAPP <ArrowUpRight size={19} aria-hidden="true" /></button>
             <p className="form-helper">Vos confirmás el envío en WhatsApp.</p>
           </form>
@@ -216,7 +227,13 @@ function Footer() {
       <a className="footer-direct-link" href={contact.mapUrl} target="_blank" rel="noopener noreferrer">CÓMO LLEGAR <ArrowUpRight size={16} aria-hidden="true" /></a>
       <a className="back-top" href="#inicio" aria-label="Volver arriba"><ArrowUpRight size={23} aria-hidden="true" /></a>
     </div>
-    <div className="site-container footer-bottom"><span>© {new Date().getFullYear()} RECTIFICADORA DE MOTORES 2R · CIUDAD DEL ESTE</span></div>
+    <div className="site-container footer-bottom"><span>© {new Date().getFullYear()} RECTIFICADORA DE MOTORES 2R · CIUDAD DEL ESTE</span>
+      <nav className="footer-legal" aria-label="Información legal">
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/privacidad/#cookies">Cookies</a>
+        <a href="/terminos/">Términos de uso</a>
+      </nav>
+    </div>
   </footer>;
 }
 function App() {
