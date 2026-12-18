@@ -75,8 +75,8 @@ function Hero() {
       <div className="hero-main">
         <div className="hero-content">
           <p className="hero-eyebrow"><span aria-hidden="true" /> RECTIFICADORA 2R · CIUDAD DEL ESTE</p>
-          <h1 id="hero-title"><span>PRECISIÓN</span><span className="outline-word">QUE MUEVE</span><span className="highlight-word">MOTORES.</span></h1>
-          <p className="hero-subtitle">Rectificación de motores y componentes en Ciudad del Este.</p>
+          <div className="hero-slogan"><span>PRECISIÓN</span><span className="outline-word">QUE MUEVE</span><span className="highlight-word">MOTORES.</span></div>
+          <h1 id="hero-title" className="hero-subtitle">Rectificación de motores y componentes en Ciudad del Este.</h1>
           <div className="hero-actions">
             <a href={whatsappUrl()} className="button button-yellow">CONSULTAR POR WHATSAPP <ArrowUpRight size={19} aria-hidden="true" /></a>
             <a href="#trabajos" className="text-link">VER TRABAJOS REALES <ArrowRight size={18} aria-hidden="true" /></a>
@@ -98,11 +98,11 @@ function Services() {
       <div className="services-head reveal"><SectionLabel>01 / QUÉ HACEMOS</SectionLabel><h2 id="services-title">Rectificación de motores.<br /><em>Pedí tu presupuesto.</em></h2></div>
       <article className="service-overview reveal">
         <div className="service-copy">
-          <p className="section-intro">Consultá por tu motor o pieza. Mandanos una foto por WhatsApp.</p>
+          <p className="section-intro">Consultá por bloques de motor, tapas de cilindros y otros componentes. Mandanos una foto por WhatsApp para recibir un presupuesto.</p>
           <h3>Para solicitar tu presupuesto</h3>
           <ol className="consultation-checklist">
-            <li><span>01</span><div><strong>Marca y modelo</strong><p>Indicá el motor o vehículo.</p></div></li>
-            <li><span>02</span><div><strong>Pieza o componente</strong><p>Mandanos una foto de la pieza.</p></div></li>
+            <li><span>01</span><div><strong>Marca y modelo</strong><p>Indicá la marca y el modelo del motor o vehículo.</p></div></li>
+            <li><span>02</span><div><strong>Pieza o componente</strong><p>Mandanos una foto del bloque, tapa de cilindros o pieza.</p></div></li>
             <li><span>03</span><div><strong>Trabajo a consultar</strong><p>Contanos qué trabajo necesitás.</p></div></li>
           </ol>
         </div>
